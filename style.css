@@ -1,0 +1,140 @@
+/* ===============================
+   Vou Falar Francês — UI Theme (Light-first)
+   =============================== */
+:root{
+  --bg: #ffffff;
+  --fg: #0f172a;
+  --muted: #475569;
+  --card: #ffffff;
+  --elev: #f5f7fb;
+  --brand: #2f80ed;
+  --accent: #ff6b6b;
+  --ok: #16a34a;
+  --warn: #b45309;
+  --err: #dc2626;
+  --border: #e6eaf2;
+  --focus: #2563eb;
+  --shadow: 0 6px 20px rgba(2, 6, 23, 0.06);
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: #0b0c10;
+    --fg: #e9eef3;
+    --muted: #b8c2cc;
+    --card: #111318;
+    --elev: #0e1116;
+    --brand: #58a6ff;
+    --accent: #ff7b86;
+    --ok: #2fbf71;
+    --warn: #fbbf24;
+    --err: #ff6b6b;
+    --border: #1f2330;
+    --focus: #94d2ff;
+    --shadow: 0 8px 28px rgba(0,0,0,.35);
+  }
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background: var(--bg);
+  color: var(--fg);
+  font: 18px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+}
+.container{max-width:1060px;margin:0 auto;padding:0 1rem}
+.grid-2{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center}
+
+.site-header{
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: saturate(1.1) blur(6px);
+  background: color-mix(in oklab, var(--bg) 88%, var(--brand) 12% / 6%);
+  border-bottom: 1px solid var(--border);
+}
+.brandbar{display:flex;align-items:center;gap:.75rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--fg);font-weight:800;letter-spacing:.2px}
+.logo .mark{
+  width:36px;height:36px;display:grid;place-items:center;border-radius:10px;
+  background: linear-gradient(135deg, var(--brand), color-mix(in oklab, var(--brand), white 60%));
+  color:white; box-shadow: var(--shadow); font-weight:900;
+}
+.logo span{ font-size: clamp(1.05rem, 2.2vw, 1.25rem) }
+.subtitle{color:var(--muted); margin:.1rem 0 .8rem .1rem}
+.toc{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.toc a{ text-decoration:none;color:var(--brand);padding:.35rem .65rem;border:1px solid var(--border);border-radius:999px;background:#fff }
+.toc a:hover{ background:color-mix(in oklab, white, var(--brand) 6%) }
+
+.scoreboard{display:flex;gap:1rem;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.kpis{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.kpi{
+  background: var(--elev); border:1px solid var(--border); border-radius:14px;
+  padding:.35rem .6rem;display:flex;gap:.45rem;align-items:center; box-shadow: var(--shadow)
+}
+.kpi strong{font-variation-settings:"wght" 700}
+progress{width:230px;height:12px;appearance:none}
+progress::-webkit-progress-bar{background:var(--border);border-radius:8px}
+progress::-webkit-progress-value{background:var(--brand);border-radius:8px}
+progress::-moz-progress-bar{background:var(--brand);border-radius:8px}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow: var(--shadow)}
+.section{margin:1.25rem 0;padding:1rem 1.1rem}
+
+.rules-grid{display:grid;gap:.8rem;grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))}
+details.card{padding:.75rem 1rem}
+summary{cursor:pointer;font-weight:700}
+
+.exercises .ex-list{display:grid;gap:1rem}
+.exercise{padding:1rem}
+.exercise h3{margin:.2rem 0}
+.exercise .meta{color:var(--muted);margin:.15rem 0 .6rem}
+.items{display:grid;gap:.6rem;margin:.5rem 0}
+.item{display:grid;grid-template-columns:32px 1fr;gap:.6rem;align-items:start}
+.item .label{color:var(--muted);padding-top:.4rem;font-weight:700}
+.item .content{display:grid;gap:.3rem}
+.qcm .option{display:block;margin:.1rem 0}
+.qcm input{margin-right:.35rem}
+
+input[type="text"], textarea{
+  width:100%;padding:.65rem .75rem;background:#fff;color:var(--fg);
+  border: 1.5px solid var(--border); border-radius:12px;
+  box-shadow: inset 0 1px 0 rgba(2,6,23,.04);
+  font-size: 1rem;
+}
+textarea{min-height:80px;resize:vertical}
+input[type="text"]:focus, textarea:focus, button:focus-visible{ outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.btn{
+  background:#fff;color:var(--fg);border:1.5px solid var(--border);
+  padding:.55rem .8rem;border-radius:12px;cursor:pointer;
+  box-shadow: var(--shadow);font-weight:700;
+}
+.btn.primary{background:var(--brand);color:white;border-color:transparent}
+.btn:hover{filter:brightness(1.03)}
+
+.badge{display:inline-block;padding:.12rem .5rem;border-radius:999px;font-size:.9rem;border:1px solid var(--border);color:var(--muted);background:var(--elev)}
+.state.ok{color:var(--ok)}
+.state.err{color:var(--err)}
+.state.hint{color:var(--warn)}
+.feedback{font-size:1rem}
+.feedback .state{font-weight:800}
+.feedback p{margin:.1rem 0}
+
+.global-actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:flex-end;padding-top:.75rem;border-top:1px dashed var(--border)}
+
+.review{margin:.8rem 0 2rem}
+.review .recap-item{border:1px solid var(--border);border-radius:12px;padding:.7rem .9rem;margin:.6rem 0;background:linear-gradient(0deg, rgba(255,107,107,.08), transparent)}
+
+.site-footer{border-top:1px solid var(--border);padding:1rem 0 2rem;color:var(--muted)}
+
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:100}
+.confetti i{position:absolute;width:8px;height:8px;border-radius:2px;opacity:.9;background: var(--brand);animation: fall 900ms ease-out forwards}
+.confetti i:nth-child(3n){background: var(--accent)}
+.confetti i:nth-child(4n){background: #ffd166}
+@keyframes fall{from{ transform: translateY(-10px) rotate(0deg)} to{ transform: translateY(80vh) rotate(360deg); opacity:0 }}
+
+@media print{
+  .site-header .toc, .global-actions, .actions, .feedback, .review, .scoreboard { display:none !important }
+  body{ background:#fff; color:#000 }
+  .exercise{ break-inside: avoid }
+}

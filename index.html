@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Les pronoms compléments (B1–B2) – Pratique intégrale</title>
+  <meta name="description" content="Exercices interactifs sur les pronoms compléments en français (réfléchis, COD, COI, y, en) – niveau B1–B2." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container brandbar grid-2">
+    <a class="logo" href="#top">
+      <span class="mark">VF</span><span>Vou Falar Français — Exercices</span>
+    </a>
+    <div class="scoreboard">
+      <div class="kpis">
+        <div class="kpi" title="XP (points d’apprentissage)"><span>⭐</span><strong id="xp">0</strong><span>XP</span></div>
+        <div class="kpi" title="Série de bonnes réponses"><span>🔥</span><strong id="streak">0</strong><span>streak</span></div>
+      </div>
+      <div>
+        <div class="score-line"><span id="score-text">Score : 0 / 38</span></div>
+        <progress id="progress" max="38" value="0" aria-label="Progression générale"></progress>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <p class="subtitle">Page éducative moderne pour pratiquer les pronoms (réfléchis, COD, COI, <em>y</em>, <em>en</em>), inspirée de plateformes comme Duolingo et Khan Academy.</p>
+    <nav class="toc" aria-label="Sommaire">
+      <a href="#regles">Règles essentielles</a>
+      <a href="#exercices">Exercices</a>
+      <a href="#recap">Score &amp; Révision</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section id="regles" class="rules card section">
+    <h2>Règles essentielles</h2>
+    <div class="rules-grid">
+      <details class="card" open>
+        <summary>Pronoms réfléchis</summary>
+        <p><strong>Formes :</strong> me, te, se, nous, vous, se.</p>
+        <p>Placés avant le verbe : <em>Je <strong>me</strong> lave</em>, <em>Ils <strong>se</strong> disputent</em>.</p>
+      </details>
+      <details class="card">
+        <summary>COD (Complément d’objet direct)</summary>
+        <p><strong>Formes :</strong> me, te, le/la, nous, vous, les.</p>
+        <p>Ex. : <em>Je <strong>la</strong> connais</em>.</p>
+      </details>
+      <details class="card">
+        <summary>COI (Complément d’objet indirect)</summary>
+        <p><strong>Formes :</strong> me, te, lui, nous, vous, leur.</p>
+        <p>Ex. : <em>Je <strong>lui</strong> parle</em>.</p>
+      </details>
+      <details class="card">
+        <summary><em>y</em></summary>
+        <p>Remplace <em>à + lieu/chose</em> ; idées/lieux introduits par <em>à</em> ; certains verbes : <em>penser à</em>, <em>participer à</em> (choses).</p>
+        <p>Ex. : <em>J’<strong>y</strong> vais</em>, <em>J’<strong>y</strong> pense</em>.</p>
+      </details>
+      <details class="card">
+        <summary><em>en</em></summary>
+        <p>Remplace <em>de + nom/quantité</em> ; compléments après <em>de</em> ; quantités.</p>
+        <p>Ex. : <em>Il <strong>en</strong> a acheté trois</em>, <em>J’<strong>en</strong> parle</em>.</p>
+      </details>
+      <details class="card">
+        <summary>Ordre &amp; place des pronoms</summary>
+        <p>Avant le verbe conjugué (ou l’auxiliaire) : <strong>(me/te/se/nous/vous) + (le/la/les) + (lui/leur) + (y) + (en)</strong>.</p>
+        <p>Double pronom : COD avant COI → <em>Je <strong>le lui</strong> donne</em>.</p>
+        <p>Au passé composé : pronoms placés <strong>avant</strong> l’auxiliaire.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="exercices" class="exercises card section">
+    <h2>Exercices</h2>
+    <div id="exercises-root" class="ex-list" aria-live="polite"></div>
+    <div class="global-actions">
+      <button id="check-all" class="btn primary">Tout vérifier</button>
+      <button id="reset-all" class="btn">Tout réinitialiser</button>
+      <button id="print" class="btn">Imprimer / Exporter PDF</button>
+    </div>
+  </section>
+
+  <section id="recap" class="recap card section">
+    <h2>Score &amp; Révision</h2>
+    <p>Utilisez les ancres « Aller à l’exercice » dans le récapitulatif d’erreurs après une vérification globale.</p>
+    <div id="review" class="review"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container grid-2">
+    <p>© 2025 – Vou Falar Français — pronoms compléments (B1–B2).</p>
+    <p><a href="#regles">Revoir les règles</a></p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
